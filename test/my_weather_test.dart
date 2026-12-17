@@ -30,4 +30,17 @@ void main() {
   // to open the weather service's address for your own city in a browser.
   // Copy the whole response into your test, and check that `fromJson` gives
   // the temperature and the unit that you can read in it.
+  test('Lahore ka asli response - 17 Dec', () {
+  // 1. The JSON text, as the weather service sends it.
+  const text = '''
+{"latitude":31.599297,"longitude":74.371254,"generationtime_ms":0.02849102020263672,"utc_offset_seconds":0,"timezone":"GMT","timezone_abbreviation":"GMT","elevation":219.0,"current_units":{"time":"iso8601","interval":"seconds","temperature_2m":"°C"},"current":{"time":"2026-12-17T17:00","interval":900,"temperature_2m":10.6}}
+''';
+  // 2. From text to nested maps.
+  final json = jsonDecode(text) as Map<String, dynamic>;
+  // 3. From nested maps to an object.
+  final weather = Weather.fromJson(json);
+  // 4. Check the object.
+  expect(weather.temperature, 10.6);
+  expect(weather.unit, '°C');
+});
 }
